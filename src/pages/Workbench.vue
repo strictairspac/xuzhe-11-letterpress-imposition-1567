@@ -42,6 +42,7 @@ function submit() {
           <label v-for="item in app.state.items" :key="item.id"><input type="checkbox" :checked="!excluded.includes(item.id)" @change="toggle(item.id)" />{{ item.name }}</label>
         </fieldset>
         <div class="actions"><AppButton primary type="submit" :disabled="app.state.role === 'reader'">{{ meta.action }}</AppButton>
+          <RouterLink class="app-link" to="/">{{ meta.modules[0] }} →</RouterLink>
           <RouterLink v-if="run" class="app-link" to="/handoff">转到{{ meta.modules[3] }}</RouterLink>
         </div>
         <p v-if="error" class="feedback" role="alert">{{ error }}</p>

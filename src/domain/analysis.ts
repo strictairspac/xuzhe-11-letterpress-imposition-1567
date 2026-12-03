@@ -1,5 +1,6 @@
 import type { Item, Parameters, Result } from '../core/types'
 import { chooseLead, gauges, type LeadStock } from './packing'
+import { buildLines, planCard, type Combo } from './card'
 
 const integer = (value: unknown) => Math.max(0, Math.round(Number(value) || 0))
 
@@ -47,6 +48,15 @@ export function evaluate(items: Item[], parameters: Parameters): Result {
     })
     marks.push({ label: item.name, value: full + fit.used, limit: line, group: residual ? '待补' : '齐版' })
   }
+  const card = planCard({
+    lines: buildLines(items, gap),
+    setup: {
+      frame: line,
+      minGap: gap,
+      tray: [integer(parameters.small), integer(parameters.medium), integer(parameters.large)] as Combo,
+    },
+    installs: {},
+  })
   return {
     headline: !items.length ? '尚无版线' : conflicts ? `${conflicts} 行需换字粒或改版` : loose ? '余量需要补铅' : '本版每行均已齐宽',
     summary: `版框净宽 ${line} 点，依次锁定登版顺序并扣除共享空铅库存。`,
@@ -57,5 +67,6 @@ export function evaluate(items: Item[], parameters: Parameters): Result {
     ],
     findings,
     plot: { title: '各行锁版后的实际宽度', unit: '点', variant: 'bars', marks },
+    card,
   }
 }

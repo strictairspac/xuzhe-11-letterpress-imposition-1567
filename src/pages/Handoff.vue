@@ -35,7 +35,7 @@ function choose(id: string) {
           <label v-else class="field"><span>交接说明</span><textarea v-model="note" rows="3" :disabled="app.state.role !== 'reviewer'" /></label>
           <div class="actions action-row">
             <AppButton v-if="!signed" primary :disabled="app.state.role !== 'reviewer'" @click="error = workspace.sign(run.id, note)">{{ meta.handoff }}</AppButton>
-            <AppButton :disabled="!signed || app.state.role === 'reader'" @click="exportHandoff(run, signed)">导出凭证</AppButton>
+            <AppButton :disabled="!signed || app.state.role === 'reader'" @click="exportHandoff(run, signed, app.state.card)">导出凭证</AppButton>
           </div>
           <p v-if="error" class="feedback" role="alert">{{ error }}</p>
           <p v-if="!signed && app.state.role !== 'reviewer'">请切换到复核员签发。</p>
